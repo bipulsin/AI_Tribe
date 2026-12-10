@@ -21,7 +21,7 @@ _SKIP_PREFIXES = (
     "/favicon",
 )
 
-_SKIP_EXACT = {"/", "/login"}
+_SKIP_EXACT = {"/", "/login", "/bipul", "/bipul/"}
 
 # High-frequency streaming — skip to avoid flooding.
 _SKIP_STREAM_SUFFIX = "/stream"

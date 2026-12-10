@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <meta name="color-scheme" content="dark" />
+  <title>{{ card.page_title }}</title>
+  <meta name="description" content="{{ card.meta_description }}" />
+  <link rel="canonical" href="{{ card.canonical_url }}" />
+
+  <meta property="og:title" content="{{ card.page_title }}" />
+  <meta property="og:description" content="{{ card.meta_description }}" />
+  <meta property="og:url" content="{{ card.canonical_url }}" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="{{ card.site_name }}" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="{{ card.page_title }}" />
+  <meta name="twitter:description" content="{{ card.meta_description }}" />
+
+  <link rel="stylesheet" href="/static/css/visiting_card.css?v=2" />
+</head>
+<body class="vc-body">
+  <main id="vc-main" class="vc-stage">
+    <article class="vc-card" aria-label="Digital Visiting Card for {{ card.full_name }}">
+      <div class="vc-card-accent" aria-hidden="true"></div>
+
+      <!-- 1. Tradentical Brand Header -->
+      <header class="vc-brand" aria-label="Tradentical – AI Insurance Tribe">
+        <img
+          src="/static/img/tradentical_logo.png"
+          alt="Tradentical – AI Insurance Tribe"
+          class="vc-brand-logo"
+          width="1024"
+          height="341"
+          decoding="async"
+        />
+      </header>
+
+      <!-- 2-6. Identity & Executive Positioning -->
+      <section class="vc-identity" aria-label="Executive profile">
+        <h1 class="vc-name">{{ card.full_name }}</h1>
+        <p class="vc-designation">{{ card.designation }}</p>
+        <p class="vc-organisation">{{ card.organisation }}</p>
+
+        <p class="vc-positioning" aria-label="Areas of expertise">
+          {{ card.positioning }}
+        </p>
+
+        <p class="vc-experience">
+          <span class="vc-experience-dot" aria-hidden="true"></span>
+          {{ card.experience }}
+        </p>
+      </section>
+
+      <div class="vc-divider" aria-hidden="true"></div>
+
+      <!-- 7a. Primary Actions -->
+      <section class="vc-primary-actions" aria-label="Primary actions">
+        <button
+          type="button"
+          id="vc-btn-present"
+          class="vc-btn vc-btn-present"
+          aria-haspopup="dialog"
+          aria-controls="vc-present-overlay"
+        >
+          <svg class="vc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.2" />
+            <rect x="14" y="3" width="7" height="7" rx="1.2" />
+            <rect x="3" y="14" width="7" height="7" rx="1.2" />
+            <path d="M14 14h3v3h-3zM20 14v3h-1M14 20h3M20 20h1" />
+          </svg>
+          <span>PRESENT MY CARD</span>
+        </button>
+
+        <div class="vc-primary-row">
+          <button type="button" id="vc-btn-save" class="vc-btn vc-btn-primary">
+            <svg class="vc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M19 8v6M16 11h6" />
+            </svg>
+            <span>Save Contact</span>
+          </button>
+
+          <button type="button" class="vc-btn vc-btn-primary" data-action="share">
+            <svg class="vc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" />
+            </svg>
+            <span>Share My Card</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="vc-btn-show-qr"
+          class="vc-btn vc-btn-qr-trigger"
+          aria-haspopup="dialog"
+          aria-controls="vc-qr-modal"
+        >
+          <svg class="vc-icon vc-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+            <rect x="7" y="7" width="4" height="4" rx="0.5" />
+            <rect x="13" y="7" width="4" height="4" rx="0.5" />
+            <rect x="7" y="13" width="4" height="4" rx="0.5" />
+            <path d="M13 13h4v4h-4z" />
+          </svg>
+          <span>Show My QR Code</span>
+        </button>
+      </section>
+
+      <!-- 7b. Secondary Actions Grid -->
+      <section class="vc-secondary-section" aria-label="Direct contact channels">
+        <div class="vc-secondary-grid">
+          <a
+            href="tel:{{ card.mobile_tel }}"
+            class="vc-action-tile"
+            aria-label="Call {{ card.full_name }} at {{ card.mobile_display }}"
+          >
+            <span class="vc-tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </span>
+            <span class="vc-tile-body">
+              <span class="vc-tile-label">Call</span>
+              <span class="vc-tile-sub">{{ card.mobile_display }}</span>
+            </span>
+          </a>
+
+          <a
+            href="{{ card.whatsapp_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="vc-action-tile"
+            aria-label="WhatsApp {{ card.full_name }}"
+          >
+            <span class="vc-tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+            </span>
+            <span class="vc-tile-body">
+              <span class="vc-tile-label">WhatsApp</span>
+              <span class="vc-tile-sub">{{ card.mobile_display }}</span>
+            </span>
+          </a>
+
+          <a
+            href="mailto:{{ card.primary_email }}"
+            class="vc-action-tile"
+            aria-label="Email {{ card.primary_email }}"
+          >
+            <span class="vc-tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </span>
+            <span class="vc-tile-body">
+              <span class="vc-tile-label">Email</span>
+              <span class="vc-tile-sub">{{ card.primary_email }}</span>
+            </span>
+          </a>
+
+          <a
+            href="mailto:{{ card.secondary_email }}"
+            class="vc-action-tile"
+            aria-label="Personal Email {{ card.secondary_email }}"
+          >
+            <span class="vc-tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </span>
+            <span class="vc-tile-body">
+              <span class="vc-tile-label">Personal Email</span>
+              <span class="vc-tile-sub">{{ card.secondary_email }}</span>
+            </span>
+          </a>
+
+          <a
+            href="{{ card.linkedin_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="vc-action-tile"
+            aria-label="LinkedIn profile of {{ card.full_name }}"
+          >
+            <span class="vc-tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </span>
+            <span class="vc-tile-body">
+              <span class="vc-tile-label">LinkedIn</span>
+              <span class="vc-tile-sub">/in/bipulsahay</span>
+            </span>
+          </a>
+
+          <a
+            href="{{ card.website_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="vc-action-tile"
+            aria-label="Visit {{ card.website_url }}"
+          >
+            <span class="vc-tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+            </span>
+            <span class="vc-tile-body">
+              <span class="vc-tile-label">Visit Website</span>
+              <span class="vc-tile-sub">tribe.tradentical.com</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <footer class="vc-footer">
+        <a href="{{ card.canonical_url }}" class="vc-footer-url">tribe.tradentical.com/bipul</a>
+      </footer>
+    </article>
+  </main>
+
+  <!-- Show My QR Code Modal -->
+  <div
+    id="vc-qr-modal"
+    class="vc-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="vc-qr-modal-title"
+    hidden
+  >
+    <div class="vc-modal-sheet">
+      <div class="vc-modal-header">
+        <div>
+          <p class="vc-modal-eyebrow">TRADENTICAL</p>
+          <h2 id="vc-qr-modal-title" class="vc-modal-title">{{ card.full_name }}</h2>
+        </div>
+        <button
+          type="button"
+          class="vc-close-btn"
+          data-close-dialog
+          aria-label="Close QR code dialog"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="vc-qr-frame">
+        <canvas
+          id="vc-qr-modal-canvas"
+          class="vc-qr-canvas"
+          role="img"
+          aria-label="QR code linking to {{ card.canonical_url }}"
+        ></canvas>
+      </div>
+
+      <p class="vc-qr-instruction">Scan to Connect with Me</p>
+      <p class="vc-qr-url">tribe.tradentical.com/bipul</p>
+
+      <div class="vc-modal-actions">
+        <button type="button" class="vc-btn vc-btn-gold-sm" data-action="download-qr">
+          Download QR Code
+        </button>
+        <button type="button" class="vc-btn vc-btn-outline-sm" data-action="share">
+          Share My Card
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Presentation Mode -->
+  <div
+    id="vc-present-overlay"
+    class="vc-present"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="vc-present-name"
+    hidden
+  >
+    <div class="vc-present-inner">
+      <header class="vc-present-top">
+        <div class="vc-present-brand">
+          <img
+            src="/static/img/tradentical_logo.png"
+            alt="Tradentical – AI Insurance Tribe"
+            class="vc-present-brand-logo"
+            width="1024"
+            height="341"
+            decoding="async"
+          />
+        </div>
+
+        <button
+          type="button"
+          class="vc-close-btn vc-close-btn--present"
+          data-close-dialog
+          aria-label="Close presentation mode"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+          <span>Close</span>
+        </button>
+      </header>
+
+      <section class="vc-present-header">
+        <h2 id="vc-present-name" class="vc-present-name">{{ card.full_name }}</h2>
+        <p class="vc-present-designation">{{ card.designation }}</p>
+        <p class="vc-present-org">{{ card.organisation }}</p>
+        <p class="vc-present-positioning">{{ card.positioning }}</p>
+      </section>
+
+      <section class="vc-present-qr-wrap" aria-label="Scannable QR Code">
+        <div class="vc-present-qr-card">
+          <canvas
+            id="vc-present-qr-canvas"
+            class="vc-present-qr-canvas"
+            role="img"
+            aria-label="QR code linking to {{ card.canonical_url }}"
+          ></canvas>
+        </div>
+        <p class="vc-present-instruction">Scan to Connect with Me</p>
+      </section>
+
+      <div class="vc-present-controls" role="group" aria-label="Presentation actions">
+        <button type="button" class="vc-present-ctrl" data-action="download-qr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+          </svg>
+          <span>Download QR</span>
+        </button>
+
+        <button type="button" class="vc-present-ctrl" data-action="share">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" />
+          </svg>
+          <span>Share</span>
+        </button>
+
+        <button type="button" class="vc-present-ctrl" data-action="copy-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span>Copy Link</span>
+        </button>
+      </div>
+
+      <footer class="vc-present-footer">
+        <p>{{ card.experience }}</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Accessible toast notification -->
+  <div id="vc-toast" class="vc-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/static/js/qrcode_local.js?v=1"></script>
+  <script src="/static/js/visiting_card.js?v=1"></script>
+</body>
+</html>

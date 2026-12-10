@@ -119,6 +119,10 @@ PUBLIC_PATHS = {
     "/openapi.json",
     "/redoc",
     "/api/i18n/smoke",
+    "/playground/ai",
+    "/playground/retention",
+    "/bipul",
+    "/bipul/",
 }
 
 
@@ -143,6 +147,7 @@ async def require_session(request: Request, call_next):
         or path.startswith("/uploads/")
         or path.startswith("/api/v1/external/")
         or path.startswith("/lang/")
+        or path.startswith("/playground/")
     ):
         return await call_next(request)
 
@@ -265,12 +270,13 @@ async def root():
 # Milestone 1: health + skeleton only.
 # Milestone 2+: auth, claims, pipeline, estimate.
 try:
-    from app.api import routes_auth, routes_claims, routes_estimate, routes_pipeline
+    from app.api import routes_auth, routes_claims, routes_estimate, routes_pipeline, routes_playground
 
     app.include_router(routes_auth.router)
     app.include_router(routes_claims.router)
     app.include_router(routes_pipeline.router)
     app.include_router(routes_estimate.router)
+    app.include_router(routes_playground.router)
     from app.api import routes_admin
 
     app.include_router(routes_admin.router)
@@ -283,9 +289,10 @@ try:
     from app.api import routes_profile
 
     app.include_router(routes_profile.router)
-    from app.api import routes_llm_settings
+    from app.api import routes_llm_settings, routes_settings
 
     app.include_router(routes_llm_settings.router)
+    app.include_router(routes_settings.router)
     from app.api import routes_admin_users
 
     app.include_router(routes_admin_users.router)
@@ -295,10 +302,25 @@ try:
     from app.api import routes_usage_report
 
     app.include_router(routes_usage_report.router)
+except ImportError:
+    logger.exception("Core routers were not registered")
+
+try:
+    from app.api import routes_visiting_card
+
+    app.include_router(routes_visiting_card.router)
+except ImportError:
+    logger.exception("Visiting card router was not registered")
+
+try:
     from app.api_marketplace import routes_external, routes_marketplace
 
     app.include_router(routes_marketplace.router)
     app.include_router(routes_external.router)
+except ImportError:
+    logger.exception("API marketplace routers were not registered")
+
+try:
     from app.api import (
         routes_policy,
         routes_policy_chat,

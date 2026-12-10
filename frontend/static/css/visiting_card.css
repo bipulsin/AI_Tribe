@@ -1,0 +1,803 @@
+/* Tradentical Executive Digital Visiting Card — Mobile-First Styles
+ * Palette: Deep Navy (#0B1F3A / #07162B), Pure White (#FFFFFF), Executive Gold (#C8A45D)
+ */
+
+:root {
+  --vc-navy: #0b1f3a;
+  --vc-navy-deep: #071529;
+  --vc-navy-card: #0f2747;
+  --vc-navy-tile: rgba(255, 255, 255, 0.045);
+  --vc-navy-tile-hover: rgba(200, 164, 93, 0.12);
+  --vc-gold: #c8a45d;
+  --vc-gold-bright: #dfc182;
+  --vc-gold-dark: #a6833e;
+  --vc-white: #ffffff;
+  --vc-text-secondary: #d4dce8;
+  --vc-text-muted: #9eb0c7;
+  --vc-border: rgba(255, 255, 255, 0.11);
+  --vc-border-gold: rgba(200, 164, 93, 0.38);
+  --vc-radius-card: 22px;
+  --vc-radius-btn: 14px;
+  --vc-radius-tile: 14px;
+  --vc-shadow-card: 0 24px 60px rgba(3, 10, 22, 0.55);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--vc-navy-deep);
+}
+
+body.vc-body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: radial-gradient(
+      120% 80% at 50% 0%,
+      #14335c 0%,
+      var(--vc-navy) 48%,
+      var(--vc-navy-deep) 100%
+    );
+  color: var(--vc-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body.vc-scroll-lock {
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* Stage */
+.vc-stage {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+}
+
+/* Main Executive Card */
+.vc-card {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  background: linear-gradient(
+    180deg,
+    rgba(19, 46, 82, 0.94) 0%,
+    rgba(11, 31, 58, 0.98) 100%
+  );
+  border: 1px solid var(--vc-border);
+  border-radius: var(--vc-radius-card);
+  padding: 26px 22px 22px;
+  box-shadow: var(--vc-shadow-card);
+  overflow: hidden;
+}
+
+.vc-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    rgba(200, 164, 93, 0.2) 0%,
+    var(--vc-gold) 50%,
+    rgba(200, 164, 93, 0.2) 100%
+  );
+}
+
+/* Brand Header */
+.vc-brand {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.vc-brand-logo {
+  display: block;
+  width: min(236px, 76%);
+  height: auto;
+  margin-left: -6px;
+  mix-blend-mode: screen;
+  filter: contrast(1.08) brightness(1.02);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Identity Block */
+.vc-identity {
+  margin-bottom: 18px;
+}
+
+.vc-name {
+  margin: 0;
+  font-size: clamp(1.75rem, 6.2vw, 2.05rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--vc-white);
+}
+
+.vc-designation {
+  margin: 8px 0 0;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--vc-gold-bright);
+}
+
+.vc-organisation {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--vc-text-secondary);
+}
+
+.vc-positioning {
+  margin: 14px 0 0;
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--vc-border-gold);
+  background: rgba(200, 164, 93, 0.08);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--vc-white);
+  line-height: 1.35;
+}
+
+.vc-experience {
+  margin: 12px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.81rem;
+  font-weight: 400;
+  color: var(--vc-text-muted);
+  line-height: 1.4;
+}
+
+.vc-experience-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--vc-gold);
+  flex-shrink: 0;
+}
+
+.vc-divider {
+  height: 1px;
+  margin: 18px 0;
+  background: linear-gradient(
+    90deg,
+    rgba(200, 164, 93, 0.35) 0%,
+    rgba(255, 255, 255, 0.1) 60%,
+    transparent 100%
+  );
+}
+
+/* Buttons */
+.vc-primary-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vc-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: var(--vc-radius-btn);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-decoration: none;
+  transition: transform 0.14s ease, background-color 0.16s ease,
+    border-color 0.16s ease, box-shadow 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vc-btn:active {
+  transform: scale(0.985);
+}
+
+.vc-btn:focus-visible,
+.vc-action-tile:focus-visible,
+.vc-close-btn:focus-visible,
+.vc-present-ctrl:focus-visible,
+.vc-footer-url:focus-visible {
+  outline: 2px solid var(--vc-gold-bright);
+  outline-offset: 2px;
+}
+
+.vc-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.vc-icon-sm {
+  width: 16px;
+  height: 16px;
+}
+
+/* Most Prominent CTA: PRESENT MY CARD */
+.vc-btn-present {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #d7b670 0%, var(--vc-gold) 55%, #b58f45 100%);
+  color: #08172c;
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 10px 24px rgba(200, 164, 93, 0.28);
+}
+
+.vc-btn-present:hover {
+  background: linear-gradient(135deg, #e2c584 0%, #d3ae64 55%, #bf9a4f 100%);
+  box-shadow: 0 12px 28px rgba(200, 164, 93, 0.36);
+}
+
+.vc-primary-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.vc-btn-primary {
+  min-height: 46px;
+  padding: 11px 10px;
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--vc-white);
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+
+.vc-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--vc-border-gold);
+}
+
+.vc-btn-qr-trigger {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 14px;
+  background: transparent;
+  border-color: var(--vc-border-gold);
+  color: var(--vc-gold-bright);
+  font-size: 0.84rem;
+}
+
+.vc-btn-qr-trigger:hover {
+  background: rgba(200, 164, 93, 0.1);
+}
+
+/* Secondary Actions Grid */
+.vc-secondary-section {
+  margin-top: 18px;
+}
+
+.vc-secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vc-action-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 58px;
+  padding: 11px 12px;
+  border-radius: var(--vc-radius-tile);
+  border: 1px solid var(--vc-border);
+  background: var(--vc-navy-tile);
+  color: var(--vc-white);
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    transform 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vc-action-tile:hover {
+  background: var(--vc-navy-tile-hover);
+  border-color: var(--vc-border-gold);
+  transform: translateY(-1px);
+}
+
+.vc-tile-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(200, 164, 93, 0.12);
+  border: 1px solid rgba(200, 164, 93, 0.25);
+  color: var(--vc-gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.vc-tile-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.vc-tile-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.vc-tile-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--vc-white);
+  line-height: 1.2;
+}
+
+.vc-tile-sub {
+  margin-top: 2px;
+  font-size: 0.7rem;
+  color: var(--vc-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Footer */
+.vc-footer {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.vc-footer-url {
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--vc-text-muted);
+  text-decoration: none;
+}
+
+.vc-footer-url:hover {
+  color: var(--vc-gold-bright);
+}
+
+/* Close Button */
+.vc-close-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--vc-white);
+  border-radius: 10px;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.vc-close-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.vc-close-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--vc-border-gold);
+}
+
+.vc-close-btn--present {
+  padding: 7px 12px;
+}
+
+/* Show My QR Code Modal */
+.vc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(4, 12, 26, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.vc-modal-backdrop[hidden] {
+  display: none;
+}
+
+.vc-modal-backdrop.is-open {
+  opacity: 1;
+}
+
+.vc-modal-sheet {
+  width: 100%;
+  max-width: 360px;
+  background: var(--vc-navy-card);
+  border: 1px solid var(--vc-border-gold);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  text-align: center;
+}
+
+.vc-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.vc-modal-eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--vc-gold);
+}
+
+.vc-modal-title {
+  margin: 3px 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--vc-white);
+}
+
+.vc-qr-frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vc-white);
+  padding: 12px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.vc-qr-canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.vc-qr-instruction {
+  margin: 14px 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--vc-white);
+}
+
+.vc-qr-url {
+  margin: 4px 0 0;
+  font-size: 0.76rem;
+  color: var(--vc-text-muted);
+}
+
+.vc-modal-actions {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.vc-btn-gold-sm {
+  min-height: 42px;
+  padding: 9px 12px;
+  background: var(--vc-gold);
+  color: #08172c;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.vc-btn-gold-sm:hover {
+  background: var(--vc-gold-bright);
+}
+
+.vc-btn-outline-sm {
+  min-height: 42px;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--vc-white);
+  font-size: 0.8rem;
+}
+
+.vc-btn-outline-sm:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--vc-border-gold);
+}
+
+/* Full-Screen Presentation Mode — guaranteed zero scroll across iPhone SE..Pro Max & Desktop */
+.vc-present {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  background: radial-gradient(
+      110% 70% at 50% 0%,
+      #133158 0%,
+      var(--vc-navy) 52%,
+      var(--vc-navy-deep) 100%
+    );
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.vc-present[hidden] {
+  display: none;
+}
+
+.vc-present.is-open {
+  opacity: 1;
+}
+
+.vc-present-inner {
+  width: 100%;
+  max-width: 440px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  gap: clamp(6px, 1.4dvh, 14px);
+}
+
+.vc-present-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.vc-present-brand {
+  display: flex;
+  align-items: center;
+}
+
+.vc-present-brand-logo {
+  display: block;
+  height: clamp(32px, 4.8dvh, 44px);
+  width: auto;
+  max-width: 210px;
+  margin-left: -4px;
+  mix-blend-mode: screen;
+  filter: contrast(1.08) brightness(1.02);
+  user-select: none;
+  pointer-events: none;
+}
+
+.vc-present-header {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.vc-present-name {
+  margin: 0;
+  font-size: clamp(1.55rem, 5.5vw, 2.05rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: var(--vc-white);
+}
+
+.vc-present-designation {
+  margin: 5px 0 0;
+  font-size: clamp(0.84rem, 3.2vw, 0.96rem);
+  font-weight: 500;
+  color: var(--vc-gold-bright);
+  line-height: 1.3;
+}
+
+.vc-present-org {
+  margin: 2px 0 0;
+  font-size: clamp(0.78rem, 2.9vw, 0.88rem);
+  color: var(--vc-text-secondary);
+  line-height: 1.3;
+}
+
+.vc-present-positioning {
+  margin: 8px auto 0;
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--vc-border-gold);
+  background: rgba(200, 164, 93, 0.08);
+  font-size: clamp(0.7rem, 2.6vw, 0.78rem);
+  font-weight: 600;
+  color: var(--vc-white);
+}
+
+.vc-present-qr-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.vc-present-qr-card {
+  background: var(--vc-white);
+  padding: clamp(10px, 2dvh, 16px);
+  border-radius: 20px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(200, 164, 93, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vc-present-qr-canvas {
+  display: block;
+  width: clamp(176px, min(62vw, 34dvh), 268px);
+  height: clamp(176px, min(62vw, 34dvh), 268px);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.vc-present-instruction {
+  margin: clamp(8px, 1.5dvh, 14px) 0 0;
+  font-size: clamp(0.9rem, 3.4vw, 1.02rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--vc-white);
+}
+
+.vc-present-controls {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.vc-present-ctrl {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--vc-white);
+  border-radius: 12px;
+  min-height: 42px;
+  padding: 8px 5px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.vc-present-ctrl svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--vc-gold-bright);
+}
+
+.vc-present-ctrl:hover {
+  background: rgba(200, 164, 93, 0.14);
+  border-color: var(--vc-border-gold);
+}
+
+.vc-present-footer {
+  flex-shrink: 0;
+  padding-bottom: 2px;
+}
+
+.vc-present-footer p {
+  margin: 0;
+  font-size: clamp(0.7rem, 2.5vw, 0.78rem);
+  color: var(--vc-text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* Toast */
+.vc-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px);
+  z-index: 120;
+  background: #0d2240;
+  color: var(--vc-white);
+  border: 1px solid var(--vc-gold);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vc-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Compact screens (e.g. iPhone SE 375x667) */
+@media (max-width: 380px) {
+  .vc-card {
+    padding: 20px 16px 18px;
+  }
+
+  .vc-secondary-grid {
+    gap: 8px;
+  }
+
+  .vc-action-tile {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .vc-tile-icon {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
