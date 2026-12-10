@@ -270,13 +270,12 @@ async def root():
 # Milestone 1: health + skeleton only.
 # Milestone 2+: auth, claims, pipeline, estimate.
 try:
-    from app.api import routes_auth, routes_claims, routes_estimate, routes_pipeline, routes_playground
+    from app.api import routes_auth, routes_claims, routes_estimate, routes_pipeline
 
     app.include_router(routes_auth.router)
     app.include_router(routes_claims.router)
     app.include_router(routes_pipeline.router)
     app.include_router(routes_estimate.router)
-    app.include_router(routes_playground.router)
     from app.api import routes_admin
 
     app.include_router(routes_admin.router)
@@ -289,10 +288,9 @@ try:
     from app.api import routes_profile
 
     app.include_router(routes_profile.router)
-    from app.api import routes_llm_settings, routes_settings
+    from app.api import routes_llm_settings
 
     app.include_router(routes_llm_settings.router)
-    app.include_router(routes_settings.router)
     from app.api import routes_admin_users
 
     app.include_router(routes_admin_users.router)
@@ -304,6 +302,20 @@ try:
     app.include_router(routes_usage_report.router)
 except ImportError:
     logger.exception("Core routers were not registered")
+
+try:
+    from app.api import routes_playground
+
+    app.include_router(routes_playground.router)
+except ImportError:
+    pass
+
+try:
+    from app.api import routes_settings
+
+    app.include_router(routes_settings.router)
+except ImportError:
+    pass
 
 try:
     from app.api import routes_visiting_card
