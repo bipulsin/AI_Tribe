@@ -1538,3 +1538,40 @@ body:not(.login-page) {
   border-color: rgba(255, 255, 255, 0.22);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
 }
+
+/* Tradentical brand logo — 1024×341 (3:1), black bg blended into dark surfaces */
+.brand-logo {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  mix-blend-mode: screen;
+  filter: contrast(1.08) brightness(1.02);
+  user-select: none;
+  pointer-events: none;
+}
+
+.brand-logo--login {
+  width: min(248px, 76vw);
+  margin-left: -6px;
+}
+
+.brand-logo--header {
+  width: min(184px, 56vw);
+  margin-left: -4px;
+}
+
+.brand-logo--modal {
+  width: min(176px, 58vw);
+  margin-left: -4px;
+}
+
+.brand-logo--chat {
+  width: min(156px, 48vw);
+  margin-left: -4px;
+  margin-bottom: 0.1rem;
+}
+
+.brand-logo--sidebar {
+  width: min(168px, 100%);
+  margin-left: -4px;
+}

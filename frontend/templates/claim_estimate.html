@@ -6,7 +6,12 @@
 <div class="mx-auto max-w-3xl px-6 py-8" x-data="estimatePage({{ claim.id if claim else 'null' }}, {{ 'true' if pricing_complete else 'false' }})" x-init="init()">
   <header class="mb-6 flex items-start justify-between gap-4">
     <div>
-      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold">{{ t('app.name') }}</p>
+      <img
+        src="/static/img/tradentical_logo.png"
+        alt="Tradentical – AI Insurance Tribe"
+        class="brand-logo brand-logo--header"
+        decoding="async"
+      />
       <h1 class="mt-2 text-3xl font-semibold tracking-tight text-navy dark:text-mist">{{ t('estimate.title') }}</h1>
       {% if claim %}
       <p class="mt-2 text-sm text-navy/60 dark:text-mist/55">{{ claim.claim_reference }}</p>

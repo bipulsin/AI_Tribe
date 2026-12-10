@@ -33,7 +33,14 @@
     </button>
 
     <div class="chat-sidebar-inner" id="chat-sidebar-expanded">
-      <p class="chat-sidebar-brand">{{ t('app.name') }}</p>
+      <div class="chat-sidebar-brand">
+        <img
+          src="/static/img/tradentical_logo.png"
+          alt="Tradentical – AI Insurance Tribe"
+          class="brand-logo brand-logo--sidebar"
+          decoding="async"
+        />
+      </div>
       <div id="chat-user-menu-slot" class="chat-user-menu-slot"></div>
     </div>
 
@@ -51,7 +58,12 @@
     <main class="chat-main chat-wa-frame">
       <header class="chat-header">
         <div>
-          <p class="chat-kicker">{{ t('app.name') }}</p>
+          <img
+            src="/static/img/tradentical_logo.png"
+            alt="Tradentical – AI Insurance Tribe"
+            class="brand-logo brand-logo--chat"
+            decoding="async"
+          />
           <h1 class="chat-title">{{ t('chat.title') }}</h1>
         </div>
       </header>

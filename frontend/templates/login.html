@@ -26,7 +26,7 @@
     };
   </script>
   <script src="https://unpkg.com/htmx.org@2.0.4"></script>
-  <link rel="stylesheet" href="/static/css/app.css?v=login-tribe-4" />
+  <link rel="stylesheet" href="/static/css/app.css?v=brand-logo-1" />
 </head>
 <body class="login-page min-h-screen overflow-hidden text-white antialiased">
   <div class="login-stage relative flex min-h-screen items-center px-6 sm:px-10 lg:px-16">
@@ -80,9 +80,13 @@
     </aside>
 
     <main class="login-panel relative z-10 w-full max-w-sm">
-      <div class="mb-8 flex items-center gap-2.5">
-        <span class="login-mark inline-flex h-7 w-7 items-center justify-center rounded-md border border-gold/50 text-xs font-bold text-gold" aria-hidden="true">AI</span>
-        <p class="text-sm font-semibold tracking-wide text-white">{{ t('app.name') }}</p>
+      <div class="mb-6 flex items-center">
+        <img
+          src="/static/img/tradentical_logo.png"
+          alt="Tradentical – AI Insurance Tribe"
+          class="brand-logo brand-logo--login"
+          decoding="async"
+        />
       </div>
 
       <h1 class="login-tribe-title text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl" aria-label="{{ t('login.title') }}">
