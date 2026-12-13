@@ -238,6 +238,7 @@ async def claim_processing(
                 "bootstrap_json": _bootstrap_json(
                     {
                         "claimId": None,
+                        "claimReference": None,
                         "stages": [],
                         "initialEvents": [],
                         "claimStatus": None,
@@ -258,6 +259,7 @@ async def claim_processing(
                 "bootstrap_json": _bootstrap_json(
                     {
                         "claimId": None,
+                        "claimReference": None,
                         "stages": [],
                         "initialEvents": [],
                         "claimStatus": None,
@@ -341,6 +343,7 @@ async def claim_processing(
             "bootstrap_json": _bootstrap_json(
                 {
                     "claimId": claim.id,
+                    "claimReference": claim.claim_reference,
                     "stages": stages,
                     "initialEvents": initial_events,
                     "claimStatus": claim.status.value,

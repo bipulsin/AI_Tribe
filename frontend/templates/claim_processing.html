@@ -82,6 +82,14 @@
     <div class="flex items-center justify-between gap-3">
       <h2 class="text-sm font-semibold uppercase tracking-[0.18em] text-navy/45 dark:text-mist/40">{{ t('processing.progress') }}</h2>
       <div class="flex items-center gap-3 text-xs tabular-nums text-navy/45 dark:text-mist/40">
+        <button
+          type="button"
+          class="rounded-md border border-navy/15 bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-navy/70 transition hover:border-navy/25 hover:text-navy dark:border-white/15 dark:bg-navy dark:text-mist/70 dark:hover:text-mist"
+          :disabled="!stages.length || downloadingProgressMap"
+          @click="downloadProgressMap()"
+        >
+          {{ t('processing.download_progress_map') }}
+        </button>
         <p x-show="totalTimerLabel" x-cloak>
           {{ t('processing.elapsed') }} <span x-text="totalTimerLabel"></span>
         </p>
@@ -315,7 +323,7 @@
 
 {% block scripts %}
 <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
-<script src="/static/js/sse.js"></script>
+<script src="/static/js/sse.js?v=11"></script>
 <script src="/static/js/fraud_network.js?v=2"></script>
 <script>
   (function () {

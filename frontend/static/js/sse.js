@@ -23,6 +23,7 @@ const CANONICAL_PIPELINE_STAGES = [
 
 function pipelineTracker({
   claimId,
+  claimReference = null,
   stages = [],
   initialEvents = [],
   claimStatus = null,
@@ -33,6 +34,7 @@ function pipelineTracker({
 
   return {
     claimId,
+    claimReference,
     stages: stages.map((stage) => ({
       key: stage.key,
       label: stage.label,
@@ -44,6 +46,7 @@ function pipelineTracker({
       timerLabel: "",
     })),
     complete: false,
+    downloadingProgressMap: false,
     halted: false,
     haltMessage: "",
     awaitingVehicleConfirmation: false,
@@ -452,6 +455,200 @@ function pipelineTracker({
       return this.isFocusStage(stage)
         ? "text-gold"
         : "text-emerald-700 dark:text-emerald-400";
+    },
+
+    progressMapLabel(key, fallback) {
+      if (typeof atrT === "function") {
+        const text = atrT(key);
+        if (text && text !== key) return text;
+      }
+      return fallback;
+    },
+
+    progressMapFilename() {
+      const raw = String(this.claimReference || (this.claimId ? `claim-${this.claimId}` : "claim"));
+      const slug = raw.replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") || "claim";
+      return `${slug}-progress-map.png`;
+    },
+
+    downloadProgressMap() {
+      const stages = this.stages || [];
+      if (!stages.length || this.downloadingProgressMap) return;
+
+      this.downloadingProgressMap = true;
+      try {
+        const t = (key, fallback) => this.progressMapLabel(key, fallback);
+        const title = t("processing.progress_map", "Progress map");
+        const claimLabel = String(this.claimReference || (this.claimId ? `Claim ${this.claimId}` : ""));
+        const elapsedPrefix = t("processing.elapsed", "Elapsed");
+        const elapsed = this.totalTimerLabel ? `${elapsedPrefix} ${this.totalTimerLabel}` : "";
+
+        const statusLabel = (status) => {
+          switch (status) {
+            case "started":
+              return t("processing.stage_status.started", "In progress");
+            case "passed":
+              return t("processing.stage_status.passed", "Complete");
+            case "failed":
+              return t("processing.stage_status.failed", "Failed");
+            case "warning":
+              return t("processing.stage_status.warning", "Warning");
+            default:
+              return t("processing.stage_status.pending", "Pending");
+          }
+        };
+
+        const wrapText = (ctx, text, maxWidth) => {
+          const words = String(text || "").split(/\s+/).filter(Boolean);
+          if (!words.length) return [];
+          const lines = [];
+          let line = "";
+          for (const word of words) {
+            const test = line ? `${line} ${word}` : word;
+            if (ctx.measureText(test).width > maxWidth && line) {
+              lines.push(line);
+              line = word;
+            } else {
+              line = test;
+            }
+          }
+          if (line) lines.push(line);
+          return lines;
+        };
+
+        const cssWidth = 900;
+        const padX = 48;
+        const padY = 40;
+        const textMax = cssWidth - padX * 2 - 56;
+        const lineGap = 6;
+        const rowGap = 18;
+        const scale = 2;
+
+        const measureCanvas = document.createElement("canvas");
+        const measureCtx = measureCanvas.getContext("2d");
+        if (!measureCtx) return;
+        measureCtx.font = "16px Inter, Segoe UI, system-ui, sans-serif";
+
+        const rowLayouts = stages.map((stage, index) => {
+          measureCtx.font = "600 16px Inter, Segoe UI, system-ui, sans-serif";
+          const timer = stage.timerLabel ? ` — ${stage.timerLabel}` : "";
+          const titleLines = wrapText(measureCtx, `${stage.label || stage.key}${timer}`, textMax);
+          measureCtx.font = "13px Inter, Segoe UI, system-ui, sans-serif";
+          const statusLines = wrapText(measureCtx, statusLabel(stage.status), textMax);
+          const detailText =
+            stage.detail && stage.key !== "vehicle_confirmation" ? String(stage.detail) : "";
+          const detailLines = detailText ? wrapText(measureCtx, detailText, textMax) : [];
+          const height =
+            8 +
+            titleLines.length * 22 +
+            statusLines.length * 18 +
+            detailLines.length * 18 +
+            (detailLines.length ? lineGap : 0);
+          return { stage, index, titleLines, statusLines, detailLines, height };
+        });
+
+        let contentHeight = 72;
+        rowLayouts.forEach((row, i) => {
+          contentHeight += row.height;
+          if (i < rowLayouts.length - 1) contentHeight += rowGap;
+        });
+        contentHeight += 36;
+
+        const cssHeight = Math.max(360, padY * 2 + contentHeight);
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(cssWidth * scale);
+        canvas.height = Math.round(cssHeight * scale);
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = "#f4f6f8";
+        ctx.fillRect(0, 0, cssWidth, cssHeight);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(24, 24, cssWidth - 48, cssHeight - 48);
+        ctx.strokeStyle = "#d7dce3";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(24.5, 24.5, cssWidth - 49, cssHeight - 49);
+
+        ctx.fillStyle = "#eef1f4";
+        ctx.fillRect(25, 25, cssWidth - 50, 86);
+
+        ctx.fillStyle = "#001f3f";
+        ctx.font = "700 22px Inter, Segoe UI, system-ui, sans-serif";
+        ctx.fillText(title, padX, 58);
+        ctx.fillStyle = "#111827";
+        ctx.font = "14px Inter, Segoe UI, system-ui, sans-serif";
+        ctx.fillText(claimLabel, padX, 82);
+        if (elapsed) {
+          ctx.fillStyle = "#1d4ed8";
+          ctx.font = "13px Inter, Segoe UI, system-ui, sans-serif";
+          ctx.fillText(elapsed, padX, 102);
+        }
+
+        let y = 140;
+        rowLayouts.forEach((row, i) => {
+          const cy = y + 12;
+          ctx.beginPath();
+          ctx.arc(padX + 12, cy, 11, 0, Math.PI * 2);
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
+          ctx.strokeStyle = "#001f3f";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = "#001f3f";
+          ctx.font = "600 11px Inter, Segoe UI, system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(String(row.index + 1), padX + 12, cy + 4);
+          ctx.textAlign = "left";
+
+          if (i < rowLayouts.length - 1) {
+            ctx.strokeStyle = "#d1d5db";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(padX + 12, cy + 14);
+            ctx.lineTo(padX + 12, y + row.height + rowGap - 4);
+            ctx.stroke();
+          }
+
+          const textX = padX + 40;
+          let ty = y + 8;
+          ctx.fillStyle = "#111827";
+          ctx.font = "600 16px Inter, Segoe UI, system-ui, sans-serif";
+          row.titleLines.forEach((line) => {
+            ctx.fillText(line, textX, ty + 12);
+            ty += 22;
+          });
+          ctx.fillStyle = "#1d4ed8";
+          ctx.font = "13px Inter, Segoe UI, system-ui, sans-serif";
+          row.statusLines.forEach((line) => {
+            ctx.fillText(line, textX, ty + 10);
+            ty += 18;
+          });
+          if (row.detailLines.length) {
+            ty += lineGap;
+            ctx.fillStyle = "#374151";
+            ctx.font = "13px Inter, Segoe UI, system-ui, sans-serif";
+            row.detailLines.forEach((line) => {
+              ctx.fillText(line, textX, ty + 10);
+              ty += 18;
+            });
+          }
+          y += row.height + rowGap;
+        });
+
+        ctx.fillStyle = "#6b7280";
+        ctx.font = "11px Inter, Segoe UI, system-ui, sans-serif";
+        ctx.fillText("Tradentical – AI Insurance Tribe", padX, cssHeight - 36);
+
+        const link = document.createElement("a");
+        link.href = canvas.toDataURL("image/png");
+        link.download = this.progressMapFilename();
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      } finally {
+        this.downloadingProgressMap = false;
+      }
     },
 
     async requestReview() {
